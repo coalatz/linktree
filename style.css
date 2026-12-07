@@ -283,14 +283,21 @@ ul li a {
 
 ul li a ion-icon {
   flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 8px;
-  border-radius: 11px;
+  width: 20px;
+  height: 20px;
+  padding: 10px;
+  border-radius: 12px;
+  color: var(--accent);
+  background: rgba(122, 162, 247, 0.12);
+  border: 1px solid rgba(122, 162, 247, 0.18);
+  transition: color 0.3s, background 0.3s, transform 0.4s var(--ease);
+}
+
+ul li a:hover ion-icon,
+ul li a:focus-visible ion-icon {
   color: #ffffff;
   background: var(--grad);
+  transform: rotate(-6deg) scale(1.05);
 }
 
 ul li a span {
