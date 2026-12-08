@@ -5,7 +5,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 function applyTheme() {
   const light = html.classList.contains("light")
-  img.setAttribute("src", light ? "assets/avatar-light.png" : "assets/avatar.png")
+  img.setAttribute("src", light ? "assets/avatar-light.png?v=3" : "assets/avatar.png?v=3")
   switchButton.setAttribute("aria-pressed", String(light))
   document.querySelector('meta[name="theme-color"]').setAttribute("content", light ? "#eef1f6" : "#1c222c")
 }
