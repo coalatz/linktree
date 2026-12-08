@@ -212,9 +212,6 @@ body::after {
   width: 64px;
   height: 32px;
   margin: 22px auto 0;
-  padding: 0;
-  border: none;
-  background: none;
   cursor: pointer;
 }
 
@@ -226,31 +223,30 @@ body::after {
   border: 1px solid var(--surface-border);
 }
 
-#switch::after {
-  content: "";
+#switch button {
   position: absolute;
   z-index: 1;
   top: 0;
   left: 0;
   width: 32px;
   height: 32px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  cursor: pointer;
   background: #ffffff var(--switch-bg-url) no-repeat center;
   box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
   transition: transform 0.45s var(--ease), box-shadow 0.3s;
 }
 
-.light #switch::after {
+.light #switch button {
   transform: translateX(32px);
 }
 
-#switch:hover::after,
-#switch:focus-visible::after {
-  box-shadow: 0 0 0 6px rgba(122, 162, 247, 0.2), 0 6px 16px -6px rgba(0, 0, 0, 0.5);
-}
-
-#switch:focus-visible {
+#switch:hover button,
+#switch button:focus-visible {
   outline: none;
+  box-shadow: 0 0 0 6px rgba(122, 162, 247, 0.2), 0 6px 16px -6px rgba(0, 0, 0, 0.5);
 }
 
 ul {
@@ -447,6 +443,27 @@ a:focus-visible {
   }
 }
 
+#floating-code { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#floating-code span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: var(--size);
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0;
+  white-space: nowrap;
+  animation: code-float var(--dur) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes code-float {
+  0% { transform: translate3d(0, 105vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: var(--alpha); }
+  85% { opacity: var(--alpha); }
+  100% { transform: translate3d(var(--drift), -10vh, 0) rotate(var(--rot)); opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

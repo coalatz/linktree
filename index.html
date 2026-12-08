@@ -21,14 +21,15 @@
   <body>
     <div id="container">
       <div id="profile">
-        <img src="assets/avatar.png" alt="Foto de Eduardo Alves" width="128" height="128" />
+        <img src="assets/avatar.png?v=3" alt="Foto de Eduardo Alves" width="128" height="128" />
         <h1>Eduardo Alves</h1>
         <p>@coalla30</p>
       </div>
 
-      <button id="switch" type="button" onclick="toggleMode()" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <div id="switch" onclick="toggleMode()">
+        <button type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false"></button>
         <span></span>
-      </button>
+      </div>
 
       <ul>
         <li>
@@ -46,7 +47,7 @@
         </li>
 
         <li>
-          <a href="https://drive.google.com/file/d/1w43CiyZgFkibGt-sXxCFpjXR_nwdik_O/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <a href="assets/Curriculo_Carlos_Eduardo_Full_Stack.pdf" target="_blank" rel="noopener noreferrer">
             <ion-icon name="download-outline"></ion-icon>
             <span>Download do Currículo (PDF)</span>
           </a>
