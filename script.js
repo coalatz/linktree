@@ -5,7 +5,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 function applyTheme() {
   const light = html.classList.contains("light")
-  img.setAttribute("src", light ? "assets/avatar-light.png?v=3" : "assets/avatar.png?v=3")
+  img.setAttribute("src", light ? "assets/avatar-light.jpg" : "assets/avatar.jpg")
   switchButton.setAttribute("aria-pressed", String(light))
   document.querySelector('meta[name="theme-color"]').setAttribute("content", light ? "#eef1f6" : "#1c222c")
 }
@@ -39,18 +39,18 @@ if (!reduceMotion) {
   layer.id = "floating-code"
   layer.setAttribute("aria-hidden", "true")
   const small = window.matchMedia("(max-width: 900px)").matches
-  const count = small ? 7 : 16
+  const count = small ? 10 : 16
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span")
     const dur = 22 + Math.random() * 20
     s.textContent = symbols[i % symbols.length]
     s.style.setProperty("--x", `${(i / count) * 100 + Math.random() * (100 / count)}vw`)
-    s.style.setProperty("--size", `${(small ? 12 : 14) + Math.random() * (small ? 8 : 14)}px`)
+    s.style.setProperty("--size", `${(small ? 14 : 14) + Math.random() * (small ? 10 : 14)}px`)
     s.style.setProperty("--dur", `${dur}s`)
     s.style.setProperty("--delay", `${-Math.random() * dur}s`)
     s.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`)
     s.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`)
-    s.style.setProperty("--alpha", (small ? 0.1 + Math.random() * 0.08 : 0.22 + Math.random() * 0.2).toFixed(2))
+    s.style.setProperty("--alpha", (small ? 0.32 + Math.random() * 0.16 : 0.22 + Math.random() * 0.2).toFixed(2))
     layer.appendChild(s)
   }
   document.body.prepend(layer)
